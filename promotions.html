@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODREN - Special Promotions</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inherit Theme Styles from bodren.html */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        :root {
+            --primary-brown: #3C2A21; /* Dark background */
+            --accent-gold: #D3B98D; /* Light text/accent */
+            --secondary-brown: #694C38; /* Card background */
+            --text-light: #F0EAD6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-brown);
+            color: var(--text-light);
+        }
+
+        .accent-text { color: var(--accent-gold); }
+        .secondary-bg { background-color: var(--secondary-brown); }
+        .promo-card { background-color: #4F382A; }
+        .promo-discount { color: #E57373; } /* Reddish color for discounts */
+        .promo-image { border: 2px solid var(--accent-gold); }
+        
+        /* LOYALTY CARD STYLES (Copied from choose_coffee.html) */
+        .loyalty-card {
+            background: linear-gradient(135deg, #2D1A10, #4F382A); /* Dark to mid-brown gradient */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            /* Added a slight rotation for visual interest */
+            transform: rotateY(5deg) rotateX(2deg);
+        }
+        .card-accent-green { background-color: #4CAF50; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-2xl font-bold accent-text">BODREN</h1>
+        <nav class="flex space-x-6 text-sm font-medium">
+            <!-- LINKED PAGES -->
+            <a href="bodren.html" class="hover:accent-text">Home</a>
+            <a href="menu.html" class="hover:accent-text">Menu</a>
+            <a href="about.html" class="hover:accent-text">About Us</a>
+            <a href="reviews.html" class="hover:accent-text">Reviews</a>
+            <a href="promotions.html" class="accent-text hover:text-white">Promotions</a>
+        </nav>
+     <div class="flex items-center space-x-4">
+            
+            <!-- NEW: CART ICON WITH COUNT -->
+            <div class="relative">
+                <a href="checkout.html" class="p-1 rounded-full hover:bg-gray-700">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </a>
+            </div>
+          <div class="flex items-center space-x-4">
+            <a href="place_order.html">
+            <button class="px-4 py-1 border border-white text-white rounded-full text-sm hover:bg-white hover:text-primary-brown">Place Order</button>
+            </a>
+        </div>
+    </header>
+    
+    <!-- MAIN CONTENT: PROMOTIONS -->
+    <main class="max-w-4xl mx-auto px-6 py-16">
+        <h2 class="text-5xl font-bold accent-text text-center mb-4">Current Promotions</h2>
+        <p class="text-center text-gray-400 mb-12">
+            Save on your favorites! Check out our limited-time daily deals and offers.
+        </p>
+
+        <!-- 1. DIGITAL LOYALTY CARD SECTION (SIMPLIFIED CODE) -->
+        <section class="mt-8 mb-12 text-center">
+            <h3 class="text-3xl font-bold accent-text mb-8">Get Your BODREN Rewards Card</h3>
+            
+            <div class="flex justify-center">
+                <!-- Loyalty Card Container -->
+                <div class="loyalty-card w-full max-w-sm h-56 rounded-xl p-6 relative">
+                    <!-- Card Header / Branding -->
+                    <div class="flex justify-between items-start">
+                        <div class="text-3xl font-bold text-white">BODREN</div>
+                        <!-- Special Edition Accent -->
+                        <div class="card-accent-green rounded-bl-xl rounded-tr-lg px-3 py-1 text-xs font-bold tracking-widest text-white transform translate-y-[-24px] translate-x-[24px]">
+                            <b class="text-lg">Special Edition</b>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Feature Content -->
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <p class="text-2xl font-bold accent-text mb-2">Sign Up & Earn 100 Points!</p>
+                        <p class="text-sm text-gray-300">
+                            **Get Rewards Now** by registering your Digital Card for exclusive offers. 
+                        </p>
+                        <a href="#" class="text-xs underline accent-text hover:text-white block mt-1">bodren.com/rewards</a>
+                    </div>
+
+                    <!-- Watermark/Code (Simplified) -->
+                    <div class="absolute top-20 right-6 text-xs text-gray-400 transform rotate-90 origin-top-right">
+                        #BODRENLOYALTY
+                    </div>
+                </div>
+            </div>
+            <button class="mt-8 px-8 py-3 bg-accent-gold text-primary-brown rounded-lg font-semibold hover:bg-amber-300 shadow-lg">
+                Activate Digital Card
+            </button>
+        </section>
+        
+        <!-- 2. DAILY DEAL BANNER -->
+        <div class="secondary-bg rounded-xl p-8 mb-12 text-center shadow-xl">
+            <p class="text-lg uppercase text-gray-200">Today's Special Offer</p>
+            <h3 class="text-4xl font-bold accent-text my-4">Buy 1 Cappuccino, Get 1 Latte 50% Off!</h3>
+            <p class="text-sm text-gray-400">Mention code **BODREN50** at checkout. Offer valid until end of day.</p>
+        </div>
+
+        <!-- 3. PROMOTIONS GRID -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Promo Card 1: Pastry Combo -->
+            <div class="promo-card rounded-xl p-6 shadow-lg text-center">
+                <img src="promo1.png" length = "300" width="200"
+                     alt="Coffee cup next to a croissant" 
+                     class="promo-image w-full h-auto object-cover rounded-lg mb-4 mx-auto"/>
+                <h3 class="text-xl font-bold mb-1 accent-text">The Morning Ritual Combo</h3>
+                <p class="promo-discount text-3xl font-bold mb-3">Save 20%</p>
+                <p class="text-gray-300 mb-4">
+                    Get any Espresso Classic plus a freshly baked pastry for 20% off the combined price.
+                </p>
+                <button class="px-6 py-2 bg-accent-gold text-primary-brown rounded-lg text-sm font-semibold hover:bg-amber-300">View Combo</button>
+            </div>
+
+            <!-- Promo Card 2: Loyalty Bonus -->
+            <div class="promo-card rounded-xl p-6 shadow-lg text-center">
+                <img src="promo2.png" 
+                     alt="Loyalty coffee stamp card" 
+                     class="promo-image w-full h-auto object-cover rounded-lg mb-4 mx-auto"/>
+                <h3 class="text-xl font-bold mb-2 accent-text">Refer-a-Friend Discount</h3>
+                <p class="promo-discount text-3xl font-bold mb-3">Save 15%</p>
+                <p class="text-gray-300 mb-4">
+                    Refer a friend and both of you will receive 15% off your next drink order when they register.
+                </p>
+                <button class="px-6 py-2 bg-accent-gold text-primary-brown rounded-lg text-sm font-semibold hover:bg-amber-300">Get Code</button>
+            </div>
+            
+        </section>
+        
+        <div class="text-center mt-12">
+            <p class="text-sm text-gray-500">
+                Offers cannot be combined with other discounts. See staff for full details.
+            </p>
+        </div>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-gray-500 text-center border-t border-gray-700 mt-10">
+        <p>&copy; 2025 BODREN Coffee. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

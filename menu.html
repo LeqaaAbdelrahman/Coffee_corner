@@ -1,0 +1,163 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODREN - Full Menu</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inherit Theme Styles from bodren.html */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        :root {
+            --primary-brown: #3C2A21; /* Dark background */
+            --accent-gold: #D3B98D; /* Light text/accent */
+            --secondary-brown: #694C38; /* Card background */
+            --text-light: #F0EAD6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-brown);
+            color: var(--text-light);
+        }
+
+        .accent-text { color: var(--accent-gold); }
+        .secondary-bg { background-color: var(--secondary-brown); }
+        
+        /* Menu Specific Styles */
+        .menu-table {
+            border-collapse: separate; /* Allows border-radius on table cells */
+            border-spacing: 0 10px; /* Space between rows */
+        }
+        .menu-table td, .menu-table th {
+            padding: 12px 20px;
+            border: none;
+        }
+        .menu-table th {
+            background-color: #553e34; /* Slightly lighter header */
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .btn-main:hover { background-color: rgba(211, 185, 141, 0.1); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-2xl font-bold accent-text">BODREN</h1>
+        <nav class="flex space-x-6 text-sm font-medium">
+            <!-- LINKED PAGES -->
+            <a href="bodren.html" class="accent-text hover:text-white">Home</a>
+            <a href="menu.html" class="hover:accent-text">Menu</a>
+            <a href="about.html" class="hover:accent-text">About Us</a>
+            <a href="reviews.html" class="hover:accent-text">Reviews</a>
+            <a href="promotions.html" class="hover:accent-text">Promotions</a>
+        </nav>
+     <div class="flex items-center space-x-4">
+            
+            <!-- NEW: CART ICON WITH COUNT -->
+            <div class="relative">
+                <a href="checkout.html" class="p-1 rounded-full hover:bg-gray-700">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </a>
+            </div>
+         <div class="flex items-center space-x-4">
+            <a href="place_order.html">
+            <button class="px-4 py-1 border border-white text-white rounded-full text-sm hover:bg-white hover:text-primary-brown">Place Order</button>
+            </a>
+        </div>
+    </header>
+    
+    <!-- MAIN CONTENT: FULL MENU -->
+    <main class="max-w-4xl mx-auto px-6 py-16">
+        <h2 class="text-5xl font-bold accent-text text-center mb-10">Our Full Menu</h2>
+        <p class="text-center text-gray-400 mb-12">
+            Every drink is crafted with <b>High Quality Beans</b>, ensuring the superior taste in every sip.
+        </p>
+
+        <!-- 1. ESPRESSO & CLASSICS SECTION -->
+        <h3 class="text-3xl font-bold accent-text border-b border-accent-gold pb-3 mb-6">Espresso & Classics</h3>
+        
+        <table class="w-full menu-table">
+            <!-- Table Header (using <th>) -->
+            <tr>
+                <th class="rounded-tl-lg">Drink</th>
+                <th>Description</th>
+                <th class="rounded-tr-lg">Price</th>
+            </tr>
+            
+            <!-- Table Row 1 (using <tr> and <td>) -->
+            <tr class="secondary-bg rounded-lg">
+                <td class="rounded-l-lg">Cappuccino</td>
+                <td>Espresso with a rich milk foam layer (80% milk ratio).</td>
+                <td class="accent-text rounded-r-lg"><b>120 p.</b></td>
+            </tr>
+            
+            <!-- Table Row 2 -->
+            <tr class="secondary-bg rounded-lg">
+                <td class="rounded-l-lg">Latte</td>
+                <td>Light and smooth, featuring a high milk content (70% milk).</td>
+                <td class="accent-text rounded-r-lg"><b>140 p.</b></td>
+            </tr>
+
+            <!-- Table Row 3 -->
+            <tr class="secondary-bg rounded-lg">
+                <td class="rounded-l-lg">Mocha</td>
+                <td>Strong espresso blend with rich chocolate flavor.</td>
+                <td class="accent-text rounded-r-lg"><b>140 p.</b></td>
+            </tr>
+
+            <!-- Table Row 4 -->
+            <tr class="secondary-bg rounded-lg">
+                <td class="rounded-l-lg">Americano</td>
+                <td>Classic hot water and espresso.</td>
+                <td class="accent-text rounded-r-lg"><b>100 p.</b></td>
+            </tr>
+        </table>
+
+        <!-- 2. ICED & SPECIALTIES SECTION -->
+        <h3 class="text-3xl font-bold accent-text border-b border-accent-gold pb-3 mt-12 mb-6">Iced & Specialties</h3>
+        
+        <table class="w-full menu-table">
+            <!-- Table Header (using <th>) -->
+            <tr>
+                <th class="rounded-tl-lg">Drink</th>
+                <th>Description</th>
+                <th class="rounded-tr-lg">Price</th>
+            </tr>
+            
+            <!-- Table Row 1 -->
+            <tr class="secondary-bg rounded-lg">
+                <td class="rounded-l-lg">Iced Caramel</td>
+                <td>Cool, sweet treat with caramel drizzle.</td>
+                <td class="accent-text rounded-r-lg"><b>160 p.</b></td>
+            </tr>
+            
+            <!-- Table Row 2 -->
+            <tr class="secondary-bg rounded-lg">
+                <td class="rounded-l-lg">Cold Brew</td>
+                <td>Smooth, low-acidity coffee brewed for 24 hours.</td>
+                <td class="accent-text rounded-r-lg"><b>180 p.</b></td>
+            </tr>
+            
+            <!-- Table Row 3 -->
+            <tr class="secondary-bg rounded-lg">
+                <td class="rounded-l-lg">Vanilla Bean Frappe</td>
+                <td>Blended ice and vanilla for a creamy dessert.</td>
+                <td class="accent-text rounded-r-lg"><b>200 p.</b></td>
+            </tr>
+        </table>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-gray-500 text-center border-t border-gray-700 mt-10">
+        <p>&copy; 2025 BODREN Coffee. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODREN - Take the Test</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Essential Styling */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        :root {
+            --dark-brown: #3C2A21;
+            --mid-brown: #4F382A;
+            --accent-gold: #D3B98D;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-brown);
+            color: #F0EAD6;
+        }
+
+        .accent-text { color: var(--accent-gold); }
+        
+        .choice-card {
+            background-color: var(--mid-brown);
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .choice-card:hover { border-color: var(--accent-gold); }
+
+        .choice-card.selected {
+            border-color: var(--accent-gold);
+            background-color: #554035;
+        }
+
+        /* Simplified Loyalty Card Styles */
+        .loyalty-card {
+            background: linear-gradient(135deg, #2D1A10, var(--mid-brown));
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        .card-accent-green { background-color: #4CAF50; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-2xl font-bold accent-text">BODREN</h1>
+        <nav class="flex space-x-6 text-sm font-medium">
+            <!-- LINKED PAGES -->
+            <a href="bodren.html" class="hover:accent-text">Home</a>
+            <a href="menu.html" class="hover:accent-text">Menu</a>
+            <a href="about.html" class="hover:accent-text">About Us</a>
+            <a href="reviews.html" class="hover:accent-text">Reviews</a>
+            <a href="promotions.html" class="hover:accent-text">Promotions</a>
+        </nav>
+        <div class="flex items-center space-x-4">
+            
+            <!-- CART ICON WITH COUNT -->
+            <div class="relative">
+                <!-- Links to Checkout Page (which will read localStorage) -->
+                <a href="place_order.html" class="p-1 rounded-full hover:bg-gray-700">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </a>
+            </div>
+            
+            <!-- Link Place Order button to the final checkout page -->
+            <a href="place_order.html" class="px-4 py-1 border border-white text-white rounded-full text-sm hover:bg-white hover:text-gray-900">Place Order</a>
+        </div>
+    </header>
+    
+    <!-- MAIN CONTENT: COFFEE SELECTION GUIDE -->
+    <main class="max-w-4xl mx-auto px-6 py-16">
+        <h2 class="text-5xl font-bold accent-text text-center mb-4">Find Your Perfect Blend</h2>
+        <p class="text-center text-gray-400 mb-12">
+            Answer a few questions and discover which of our specialties suits your taste best!
+        </p>
+
+        <!-- STEP 1: STRENGTH -->
+        <section class="mb-12">
+            <h3 class="text-3xl font-bold mb-6 border-b border-accent-gold pb-2">1. How strong do you prefer your coffee?</h3>
+            <div id="strength-options" class="grid grid-cols-3 gap-6">
+                <div class="choice-card rounded-xl p-6 text-center" data-choice="strength" data-value="strong">
+                    <p class="text-3xl">⚫⚫⚫</p>
+                    <p class="mt-2 font-semibold">Strong & Bold</p>
+                    <p class="text-sm text-gray-400">Pure Espresso taste.</p>
+                </div>
+                <div class="choice-card rounded-xl p-6 text-center" data-choice="strength" data-value="medium">
+                    <p class="text-3xl">⚫⚫⚪</p>
+                    <p class="mt-2 font-semibold">Balanced</p>
+                    <p class="text-sm text-gray-400">Espresso with a little milk.</p>
+                </div>
+                <div class="choice-card rounded-xl p-6 text-center" data-choice="strength" data-value="light">
+                    <p class="text-3xl">⚫⚪⚪</p>
+                    <p class="mt-2 font-semibold">Light & Creamy</p>
+                    <p class="text-sm text-gray-400">Mostly milk, mild coffee flavor.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: MILK -->
+        <section class="mb-12">
+            <h3 class="text-3xl font-bold mb-6 border-b border-accent-gold pb-2">2. Do you like milk foam?</h3>
+            <div id="milk-options" class="grid grid-cols-2 gap-6">
+                <div class="choice-card rounded-xl p-6 text-center" data-choice="milk" data-value="foam">
+                    <p class="text-3xl">🥛☁️</p>
+                    <p class="mt-2 font-semibold">Yes, plenty of foam</p>
+                    <p class="text-sm text-gray-400">Think: Cappuccino, Macchiato.</p>
+                </div>
+                <div class="choice-card rounded-xl p-6 text-center" data-choice="milk" data-value="no_foam">
+                    <p class="text-3xl">🥛🧊</p>
+                    <p class="mt-2 font-semibold">Minimal milk, no foam</p>
+                    <p class="text-sm text-gray-400">Think: Latte, Cold Brew.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: FLAVOR -->
+        <section class="mb-12">
+            <h3 class="text-3xl font-bold mb-6 border-b border-accent-gold pb-2">3. Do you prefer it sweet/flavored?</h3>
+            <div id="flavor-options" class="grid grid-cols-3 gap-6">
+                <div class="choice-card rounded-xl p-6 text-center" data-choice="flavor" data-value="chocolate">
+                    <p class="text-3xl">🍫</p>
+                    <p class="mt-2 font-semibold">Chocolate/Sweet</p>
+                </div>
+                <div class="choice-card rounded-xl p-6 text-center" data-choice="flavor" data-value="pure">
+                    <p class="text-3xl">☕</p>
+                    <p class="mt-2 font-semibold">Pure Coffee Taste</p>
+                </div>
+                <div class="choice-card rounded-xl p-6 text-center" data-choice="flavor" data-value="caramel">
+                    <p class="text-3xl">🍯</p>
+                    <p class="mt-2 font-semibold">Caramel/Vanilla</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULT & RECOMMENDATION -->
+        <div class="text-center mt-16">
+            <button id="find-coffee-btn" class="px-8 py-3 bg-accent-gold text-gray-900 rounded-lg font-semibold hover:bg-amber-300 shadow-lg text-lg">
+                Find My Perfect Coffee
+            </button>
+            <div id="recommendation-result" class="mt-8 secondary-bg rounded-xl p-6 hidden">
+                <h4 class="text-2xl font-bold accent-text mb-3">Your Recommended Drink:</h4>
+                <p id="recommendation-text" class="text-xl text-white mb-4">Please make a selection from each step above.</p>
+                <div class="flex justify-center space-x-4">
+                    <a id="recommendation-link" href="menu.html" class="text-sm underline hover:text-white">View Full Menu</a>
+                    <button onclick="addToCartRecommended()" class="px-4 py-2 bg-red-600 text-white rounded-full text-sm font-semibold hover:bg-red-700">Add to Cart (+1)</button>
+                </div>
+            </div>
+        </div>
+
+        ---
+        
+        <!-- NEW SECTION: DIGITAL LOYALTY CARD -->
+        <section class="mt-16 text-center">
+            <h3 class="text-3xl font-bold accent-text mb-8">Your BODREN Rewards Card</h3>
+            
+            <div class="flex justify-center">
+                <div class="loyalty-card w-full max-w-sm h-56 rounded-xl p-6 relative">
+                    <!-- Card Background and Logo -->
+                    <div class="flex justify-between items-start">
+                        <div class="text-3xl font-bold text-white">BODREN</div>
+                        <div class="card-accent-green rounded-bl-xl rounded-tr-lg px-3 py-1 text-xs font-bold tracking-widest text-white transform translate-y-[-24px] translate-x-[24px]">
+                            <b class="text-lg">Special Edition</b>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Feature -->
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <p class="text-2xl font-bold accent-text mb-2">You earned 100 Points!</p>
+                        <p class="text-sm text-gray-300">
+                            **Get Rewards Now** by registering your Digital Card. 
+                        </p>
+                        <a href="#" class="text-xs underline accent-text hover:text-white block mt-1">bodren.com/rewards</a>
+                    </div>
+
+                    <!-- Small Footer -->
+                    <div class="absolute top-20 right-6 text-xs text-gray-400 transform rotate-90 origin-top-right">
+                        #BODRENLOYALTY
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END NEW SECTION -->
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-gray-500 text-center border-t border-gray-700 mt-10">
+        <p>&copy; 2025 BODREN Coffee. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Use a single array to track cart items across the client-side session
+        // Initialize cart from localStorage, or start empty if none exists
+        let cart = JSON.parse(localStorage.getItem('bodrenCart')) || []; 
+        let selections = {};
+        let lastRecommendation = "";
+
+        // Function to update the visible count in the header AND save to localStorage
+        function updateCartCount() {
+            // 1. Recalculate total items
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+            
+            // 2. Save the updated cart state to localStorage
+            localStorage.setItem('bodrenCart', JSON.stringify(cart));
+            
+            console.log('Cart updated. Total items:', totalItems, cart);
+        }
+        
+        function showToast(message) {
+            // Simple visual feedback mechanism (replacing alert())
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-4 py-2 rounded-lg shadow-xl transition-opacity duration-300 z-50';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.addEventListener('transitionend', () => toast.remove());
+            }, 3000);
+        }
+
+        // Function to add the recommended item to the cart array
+        function addToCartRecommended() {
+            if (lastRecommendation) {
+                // Check if item already exists in cart (simplistic check by name)
+                const existingItem = cart.find(item => item.name === lastRecommendation);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    const newItem = {
+                        id: Date.now(), // Unique ID
+                        name: lastRecommendation,
+                        quantity: 1,
+                        price: 150 // Placeholder price
+                    };
+                    cart.push(newItem);
+                }
+
+                updateCartCount();
+                showToast(`Added 1x ${lastRecommendation} to cart!`);
+            } else {
+                 showToast("Please find your coffee first!");
+            }
+        }
+
+        // --- Recommendation Logic (unchanged from previous version) ---
+        // Simple function to handle choice clicks and styling
+        document.querySelectorAll('.choice-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const choiceType = card.dataset.choice;
+                const value = card.dataset.value;
+
+                // 1. Remove 'selected' class from all siblings of the same type
+                document.querySelectorAll(`[data-choice="${choiceType}"]`).forEach(sibling => {
+                    sibling.classList.remove('selected');
+                });
+
+                // 2. Add 'selected' class to the clicked card
+                card.classList.add('selected');
+
+                // 3. Update the global state
+                selections[choiceType] = value;
+            });
+        });
+
+        // Function to determine the recommendation based on choices
+        document.getElementById('find-coffee-btn').addEventListener('click', () => {
+            const resultDiv = document.getElementById('recommendation-result');
+            const resultText = document.getElementById('recommendation-text');
+            
+            // Check if all steps are selected
+            if (Object.keys(selections).length !== 3) {
+                resultText.innerHTML = '<span class="text-red-300">Please select one option from each step (Strength, Milk, Flavor).</span>';
+                resultDiv.classList.remove('hidden');
+                lastRecommendation = "";
+                return;
+            }
+
+            const { strength, milk, flavor } = selections;
+            let recommendation = "";
+
+            // Logic for Recommendation (Simplified)
+            if (strength === 'strong' && milk === 'foam') {
+                recommendation = "Espresso Macchiato";
+            } else if (strength === 'medium' && milk === 'foam') {
+                recommendation = "Cappuccino";
+            } else if (strength === 'light' && milk === 'no_foam' && flavor === 'caramel') {
+                recommendation = "Iced Caramel Latte";
+            } else if (strength === 'medium' && milk === 'no_foam') {
+                 recommendation = "Latte";
+            } else if (strength === 'strong' && milk === 'no_foam') {
+                recommendation = "Americano";
+            } else if (strength === 'medium' && flavor === 'chocolate') {
+                recommendation = "Mocha";
+            } else {
+                recommendation = "Cold Brew";
+            }
+            
+            lastRecommendation = recommendation;
+            resultText.textContent = recommendation + " (Recommended)";
+            resultDiv.classList.remove('hidden');
+        });
+        
+        // Initialize cart count on load by reading from localStorage
+        window.onload = () => {
+             updateCartCount();
+        };
+    </script>
+</body>
+</html>

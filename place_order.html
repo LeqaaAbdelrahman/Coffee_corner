@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODREN - Place Order</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inherit Theme Styles from bodren.html */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        :root {
+            --primary-brown: #3C2A21; /* Dark background */
+            --accent-gold: #D3B98D; /* Light text/accent */
+            --secondary-brown: #694C38; /* Card background */
+            --text-light: #F0EAD6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-brown);
+            color: var(--text-light);
+        }
+
+        .accent-text { color: var(--accent-gold); }
+        .secondary-bg { background-color: var(--secondary-brown); }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            background-color: #4F382A; /* Darker input background */
+            border: 1px solid #777;
+            border-radius: 4px;
+            color: var(--text-light);
+        }
+
+        .btn-gold { background-color: var(--accent-gold); color: #3C2A21; transition: background-color 0.2s; }
+        .btn-gold:hover { background-color: #c9af7e; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-2xl font-bold accent-text">BODREN</h1>
+        <nav class="flex space-x-6 text-sm font-medium">
+            <!-- LINKED PAGES (Simplified links for this checkout flow) -->
+            <a href="bodren.html" class="hover:accent-text">Home</a>
+            <a href="menu.html" class="hover:accent-text">Menu</a>
+            <a href="about.html" class="hover:accent-text">About Us</a>
+            <a href="reviews.html" class="hover:accent-text">Reviews</a>
+            <a href="promotions.html" class="hover:accent-text">Promotions</a>
+        </nav>
+          <div class="flex items-center space-x-4">
+            <a href="place_order.html">
+            <button class="px-4 py-1 border border-white text-white rounded-full text-sm hover:bg-white hover:text-primary-brown">Place Order</button>
+            </a>
+        </div>
+    </header>
+    
+    <!-- MAIN CONTENT: ORDER FORM -->
+    <main class="max-w-xl mx-auto px-6 py-16">
+        <h2 class="text-5xl font-bold accent-text text-center mb-10">Finalize Your Order</h2>
+        
+        <form class="secondary-bg rounded-xl p-8 shadow-xl space-y-6">
+            
+            <!-- ORDER SUMMARY (Simplified Placeholder) -->
+            <h3 class="text-2xl font-bold accent-text border-b border-accent-gold pb-2 mb-4">Order Summary</h3>
+            <div class="space-y-2 text-gray-300">
+                <p class="flex justify-between"><span>1x Cappuccino</span> <span>120 p.</span></p>
+                <p class="flex justify-between"><span>1x Iced Caramel</span> <span>160 p.</span></p>
+                <div class="pt-2 flex justify-between font-bold text-lg accent-text border-t border-gray-500">
+                    <span>Total:</span> <span>280 p.</span>
+                </div>
+            </div>
+
+            <!-- CONTACT DETAILS -->
+            <h3 class="text-2xl font-bold accent-text border-b border-accent-gold pb-2 pt-4 mb-4">Contact Details</h3>
+            <label class="block">
+                <span class="text-gray-300 font-medium mb-1 block">Full Name</span>
+                <input type="text" class="form-input" placeholder="John Smith" required>
+            </label>
+            <label class="block">
+                <span class="text-gray-300 font-medium mb-1 block">Phone Number</span>
+                <input type="tel" class="form-input" placeholder="(555) 555-5555" required>
+            </label>
+
+            <!-- PICKUP/DELIVERY -->
+            <h3 class="text-2xl font-bold accent-text border-b border-accent-gold pb-2 pt-4 mb-4">Pickup / Delivery</h3>
+            <label class="block">
+                <span class="text-gray-300 font-medium mb-1 block">Select Method</span>
+                <select class="form-input" required>
+                    <option value="">-- Choose Option --</option>
+                    <option value="pickup">In-Store Pickup (Ready in 10 mins)</option>
+                    <option value="delivery">Local Delivery</option>
+                </select>
+            </label>
+            <label class="block">
+                <span class="text-gray-300 font-medium mb-1 block">Notes for Barista (e.g., Extra shot, less ice)</span>
+                <textarea class="form-input" rows="2" placeholder="Please add less ice..."></textarea>
+            </label>
+
+            
+            <!-- SUBMIT BUTTON -->
+            <button type="submit">
+             <a href="checkout.html" class=" btn-gold px-10 py-3 border border-white text-white rounded-full text-sm hover:bg-coffee hover:text-primary-brown">Checkout</a>   
+            </button>         
+            <p class="text-xs text-gray-500 text-center pt-3">
+                By clicking 'Confirm & Place Order', you agree to our terms of service.
+             </p>
+            </a>
+        </form>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-gray-500 text-center border-t border-gray-700 mt-10">
+        <p>&copy; 2025 BODREN Coffee. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

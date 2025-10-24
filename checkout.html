@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODREN - Secure Checkout</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inherit Theme Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        :root {
+            --primary-brown: #3C2A21;
+            --accent-gold: #D3B98D;
+            --secondary-brown: #694C38;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-brown);
+            color: #F0EAD6;
+        }
+
+        .accent-text { color: var(--accent-gold); }
+        .secondary-bg { background-color: var(--secondary-brown); }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            background-color: #4F382A;
+            border: 1px solid #777;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .btn-gold { background-color: var(--accent-gold); color: #3C2A21; transition: background-color 0.2s; }
+        .btn-gold:hover { background-color: #c9af7e; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-2xl font-bold accent-text">BODREN</h1>
+        <nav class="flex space-x-6 text-sm font-medium">
+            <!-- LINKED PAGES -->
+            <a href="bodren.html" class="hover:accent-text">Home</a>
+            <a href="menu.html" class="hover:accent-text">Menu</a>
+            <a href="about.html" class="hover:accent-text">About Us</a>
+            <a href="reviews.html" class="hover:accent-text">Reviews</a>
+            <a href="promotions.html" class="hover:accent-text">Promotions</a>
+            
+        </nav>   
+
+    </header>
+    
+    <!-- MAIN CONTENT: CHECKOUT FORM -->
+    <main class="max-w-xl mx-auto px-6 py-16">
+        <h2 class="text-5xl font-bold accent-text text-center mb-10">Secure Checkout</h2>
+        
+        <form class="secondary-bg rounded-xl p-8 shadow-xl space-y-6">
+            
+            <!-- ORDER SUMMARY -->
+            <h3 class="text-2xl font-bold accent-text border-b border-accent-gold pb-2 mb-4">Order Summary</h3>
+            <div class="space-y-2 text-gray-300">
+                <p class="flex justify-between"><span>1x Cappuccino</span> <span>120 p.</span></p>
+                <p class="flex justify-between"><span>1x Iced Caramel</span> <span>160 p.</span></p>
+                <div class="pt-2 flex justify-between font-bold text-lg accent-text border-t border-gray-500">
+                    <span>Total Due:</span> <span>280 p.</span>
+                </div>
+            </div>
+
+            <!-- PAYMENT INFORMATION -->
+            <h3 class="text-2xl font-bold accent-text border-b border-accent-gold pb-2 pt-4 mb-4">Payment Information</h3>
+            <label class="block">
+                <span class="text-gray-300 font-medium mb-1 block">Card Number</span>
+                <input type="text" class="form-input" placeholder="XXXX XXXX XXXX XXXX" required>
+            </label>
+            <div class="grid grid-cols-2 gap-4">
+                <label class="block">
+                    <span class="text-gray-300 font-medium mb-1 block">Expiry (MM/YY)</span>
+                    <input type="text" class="form-input" placeholder="01/26" required>
+                </label>
+                <label class="block">
+                    <span class="text-gray-300 font-medium mb-1 block">CVC</span>
+                    <input type="text" class="form-input" placeholder="123" required>
+                </label>
+            </div>
+            
+            <!-- CONTACT & PICKUP DETAILS -->
+            <h3 class="text-2xl font-bold accent-text border-b border-accent-gold pb-2 pt-4 mb-4">Contact & Pickup</h3>
+            <label class="block">
+                <span class="text-gray-300 font-medium mb-1 block">Pickup Name</span>
+                <input type="text" class="form-input" placeholder="John Smith" required>
+            </label>
+            <label class="block">
+                <span class="text-gray-300 font-medium mb-1 block">Pickup Time</span>
+                <select class="form-input" required>
+                    <option value="10min">ASAP (10 minutes)</option>
+                    <option value="1100">11:00 AM</option>
+                    <option value="1200">12:00 PM</option>
+                </select>
+            </label>
+
+            <!-- SUBMIT BUTTON -->
+            <button type="submit">
+             <a href="pay_now.html"class=" btn-gold px-10 py-3 border border-white text-white rounded-full text-sm hover:bg-coffee hover:text-primary-brown">Pay Now (280 p.)</a>     
+            </button>
+             </a>
+
+            <p class="text-xs text-gray-500 text-center pt-2">
+                Your payment is secure. By paying now, you confirm your order for pickup.
+            </p>
+        </form>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-gray-500 text-center border-t border-gray-700 mt-10">
+        <p>&copy; 2025 BODREN Coffee. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

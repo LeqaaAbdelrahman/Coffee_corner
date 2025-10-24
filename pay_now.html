@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODREN - Order Confirmed!</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inherit Theme Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        :root {
+            --primary-brown: #3C2A21;
+            --accent-gold: #D3B98D;
+            --secondary-brown: #694C38;
+            --success-green: #4CAF50;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-brown);
+            color: #F0EAD6;
+        }
+
+        .accent-text { color: var(--accent-gold); }
+        .secondary-bg { background-color: var(--secondary-brown); }
+        .btn-gold { background-color: var(--accent-gold); color: #3C2A21; transition: background-color 0.2s; }
+        .btn-gold:hover { background-color: #c9af7e; }
+        .success-circle { background-color: var(--success-green); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-2xl font-bold accent-text">BODREN</h1>
+        <nav class="flex space-x-6 text-sm font-medium">
+            <!-- LINKED PAGES -->
+            <a href="bodren.html" class="hover:accent-text">Home</a>
+            <a href="menu.html" class="hover:accent-text">Menu</a>
+            <a href="about.html" class="hover:accent-text">About Us</a>
+            <a href="reviews.html" class="hover:accent-text">Reviews</a>
+            <a href="promotions.html" class="hover:accent-text">Promotions</a>
+        </nav>
+    </header>
+    
+    <!-- MAIN CONTENT: CONFIRMATION -->
+    <main class="max-w-xl mx-auto px-6 py-16">
+        
+        <div class="secondary-bg rounded-xl p-8 shadow-xl text-center space-y-6">
+            
+            <!-- Success Icon -->
+            <div class="flex justify-center mb-6">
+                <div class="success-circle w-20 h-20 rounded-full flex items-center justify-center text-white text-4xl font-bold">
+                    &#10003;
+                </div>
+            </div>
+
+            <h2 class="text-3xl font-bold accent-text">Order Confirmed!</h2>
+            <p class="text-gray-300">
+                Your payment was successful. We are now preparing your order for pickup.
+            </p>
+
+            <!-- Order Details -->
+            <div class="bg-primary-brown p-4 rounded-lg space-y-2">
+                <p class="text-xl font-bold accent-text">Order #BODREN-1903</p>
+                <p class="text-gray-400">Total Paid: <span class="font-bold text-white">280 p.</span></p>
+            </div>
+            
+            <!-- Pickup Information -->
+            <h3 class="text-2xl font-bold accent-text border-b border-accent-gold pb-2 pt-4">Pickup Time</h3>
+            <p class="text-3xl font-bold text-white">Ready in 10 minutes</p>
+            <p class="text-gray-400 text-sm">Please head to the counter and provide your order number.</p>
+
+            <!-- Actions -->
+            <div class="pt-6">
+                <a href="menu.html" class="btn-gold w-full py-3 rounded-lg font-semibold shadow-lg text-lg mt-6 block">
+                    Order Another Drink
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-gray-500 text-center border-t border-gray-700 mt-10">
+        <p>&copy; 2025 BODREN Coffee. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

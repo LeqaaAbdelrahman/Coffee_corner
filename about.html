@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODREN - About Us</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inherit Theme Styles from bodren.html */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        :root {
+            --primary-brown: #3C2A21; /* Dark background */
+            --accent-gold: #D3B98D; /* Light text/accent */
+            --secondary-brown: #694C38; /* Card background */
+            --text-light: #F0EAD6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-brown);
+            color: var(--text-light);
+        }
+
+        .accent-text { color: var(--accent-gold); }
+        .secondary-bg { background-color: var(--secondary-brown); }
+        .quote-style { border-left: 4px solid var(--accent-gold); padding-left: 20px; font-style: italic; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-2xl font-bold accent-text">BODREN</h1>
+        <nav class="flex space-x-6 text-sm font-medium">
+            <!-- LINKED PAGES -->
+            <a href="bodren.html" class="hover:accent-text">Home</a>
+            <a href="menu.html" class="hover:accent-text">Menu</a>
+            <a href="about.html" class="accent-text hover:text-white">About Us</a>
+            <a href="reviews.html" class="hover:accent-text">Reviews</a>
+            <a href="promotions.html" class="hover:accent-text">Promotions</a>
+        </nav>
+     <div class="flex items-center space-x-4">
+            
+            <!-- NEW: CART ICON WITH COUNT -->
+            <div class="relative">
+                <a href="checkout.html" class="p-1 rounded-full hover:bg-gray-700">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </a>
+            </div>
+          <div class="flex items-center space-x-4">
+            <a href="place_order.html">
+            <button class="px-4 py-1 border border-white text-white rounded-full text-sm hover:bg-white hover:text-primary-brown">Place Order</button>
+            </a>
+        </div>
+    </header>
+    
+    <!-- MAIN CONTENT: ABOUT US -->
+    <main class="max-w-4xl mx-auto px-6 py-16">
+        <h2 class="text-5xl font-bold accent-text text-center mb-10">Our Story: The Art of BODREN</h2>
+        
+        <section class="secondary-bg rounded-xl p-10 mb-12 shadow-xl">
+            <h3 class="text-3xl font-bold accent-text mb-4">Our Founding Philosophy</h3>
+            <p class="text-gray-300 mb-6">
+                BODREN was founded on the belief that **coffee is more than just a morning routine—it's an art** and a unique culinary journey. Our dedication to superior taste and quality is the foundation of everything we do. We strive to offer an atmosphere of inspiration, where every guest can relax and enjoy a moment of perfect flavor.
+            </p>
+            
+            <blockquote class="quote-style text-lg text-gray-200 mb-8">
+                "We don't just serve coffee; we create an experience. Every sip is a meeting with the perfect flavor, meticulously crafted just for you."
+            </blockquote>
+            
+            <h3 class="text-3xl font-bold accent-text mb-4">Commitment to Quality</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-300">
+                <div>
+                    <h4 class="text-xl font-bold accent-text mb-2">High Quality Beans</h4>
+                    <p>Our passion is selecting only the **finest, high quality beans**, ensuring an unparalleled taste profile that is clean and consistent, free from any unpleasant bitterness.</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold accent-text mb-2">The Barista Team</h4>
+                    <p>We employ professional baristas who are masters of their craft. Our team takes an **individual approach** with every guest, guaranteeing a personalized and relaxing experience.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Placeholder -->
+        <div class="text-center mt-12">
+            <img src="https://placehold.co/800x250/3C2A21/D3B98D?text=BODREN+Cafe+Interior" 
+                 alt="Image of the warm and inspiring BODREN cafe interior." 
+                 class="rounded-xl shadow-2xl w-full h-auto object-cover"/>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-gray-500 text-center border-t border-gray-700 mt-10">
+        <p>&copy; 2025 BODREN Coffee. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

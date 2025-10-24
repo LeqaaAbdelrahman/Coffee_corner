@@ -1,0 +1,178 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODREN - Excellent Taste</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Variables and Fonts for Aesthetic Match */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        :root {
+            --primary-brown: #3C2A21; /* Dark background */
+            --accent-gold: #D3B98D; /* Light text/accent */
+            --secondary-brown: #694C38; /* Card background */
+            --text-light: #F0EAD6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-brown);
+            color: var(--text-light);
+        }
+
+        .dark-bg { background-color: var(--primary-brown); }
+        .accent-text { color: var(--accent-gold); }
+        .secondary-bg { background-color: var(--secondary-brown); }
+        
+        .coffee-shadow { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
+
+        .btn-main { 
+            background-color: transparent; 
+            border: 2px solid var(--accent-gold); 
+            color: var(--accent-gold); 
+            transition: background-color 0.3s;
+        }
+        .btn-main:hover { background-color: rgba(211, 185, 141, 0.1); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <header class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center sticky top-0 z-10">
+        <nav class="flex space-x-6 text-sm font-medium">
+            <!-- LINKED PAGE -->
+            <a href="bodren.html" class="accent-text hover:text-white">Home</a>
+            <a href="menu.html" class="hover:accent-text">Menu</a>
+            <a href="about.html" class="hover:accent-text">About Us</a> <!-- UPDATED LINK -->
+            <a href="reviews.html" class="hover:accent-text">Reviews</a>
+            <a href="promotions.html" class="hover:accent-text">Promotions</a>
+        </nav>
+         <div class="flex items-center space-x-4">
+            
+            <!-- NEW: CART ICON WITH COUNT -->
+            <div class="relative">
+                <a href="checkout.html" class="p-1 rounded-full hover:bg-gray-700">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                </a>
+            </div>
+        <div class="flex items-center space-x-4">
+            <a href="place_order.html">
+            <button class="px-4 py-1 border border-white text-white rounded-full text-sm hover:bg-white hover:text-primary-brown">Place Order</button>
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section class="max-w-7xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center justify-between relative overflow-hidden">
+        
+        <!-- Left Content -->
+        <div class="md:w-1/2 z-10 space-y-6">
+            <h2 class="text-5xl font-bold accent-text">Discover the superior taste in every sip!</h2>
+            <p class="text-sm text-gray-300 max-w-md">
+                Coffee is not just a drink for us—it's an art. We invite you on a unique culinary journey where every sip is a meeting with the perfect flavor.
+            </p>
+         <a href="choose_coffee.html">
+            <button class="btn-main mt-4 px-8 py-3 rounded-lg font-semibold">Choose Coffee</button>
+         </a>
+        </div>
+        
+        <!-- Right Image (Splashing Coffee Cups) -->
+        <div class="md:w-1/2 flex justify-center md:justify-end z-0">
+            <img src="coffee1.png" 
+                 alt="Splash of coffee in BODREN paper cups." 
+                 class="w-full max-w-md h-auto object-contain transform scale-15 md:scale-100 coffee-shadow opacity-90"/>
+        </div>
+    </section>
+
+    <!-- 2. PRODUCT CARDS SECTION -->
+    <section class="max-w-6xl mx-auto px-6 py-16 text-center">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Drink Card 1: Cappuccino -->
+            <div class="secondary-bg p-6 rounded-xl coffee-shadow">
+                <img src="cappuccino.png" alt="Cup of Cappuccino" class="w-2/3 mx-auto object-contain mb-4"/>
+                <h3 class="text-xl font-bold accent-text mb-2">Cappuccino</h3>
+                <p class="text-sm text-gray-300">80% milk to espresso ratio</p>
+                <div class="flex justify-center items-center mt-3 text-sm">
+                    <span class="mr-2">120 p.</span>
+                    <button class="w-6 h-6 rounded-full bg-primary-brown text-accent-gold hover:bg-gray-700">+</button>
+                </div>
+            </div>
+
+            <!-- Drink Card 2: Latte -->
+            <div class="secondary-bg p-6 rounded-xl coffee-shadow">
+                <img src="latte.png" alt="Glass of Latte" class="w-2/3 mx-auto object-contain mb-4"/>
+                <h3 class="text-xl font-bold accent-text mb-2">Latte</h3>
+                <p class="text-sm text-gray-300">light taste, 70% milk</p>
+                <div class="flex justify-center items-center mt-3 text-sm">
+                    <span class="mr-2">140 p.</span>
+                    <button class="w-6 h-6 rounded-full bg-primary-brown text-accent-gold hover:bg-gray-700">+</button>
+                </div>
+            </div>
+
+            <!-- Drink Card 3: Mocha -->
+            <div class="secondary-bg p-6 rounded-xl coffee-shadow">
+                <img src="mocha.png" alt="Cup of Mocha" class="w-2/3 mx-auto object-contain mb-4"/>
+                <h3 class="text-xl font-bold accent-text mb-2">Mocha</h3>
+                <p class="text-sm text-gray-300">strong, with chocolate</p>
+                <div class="flex justify-center items-center mt-3 text-sm">
+                    <span class="mr-2">140 p.</span>
+                    <button class="w-6 h-6 rounded-full bg-primary-brown text-accent-gold hover:bg-gray-700">+</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. BENEFITS / PHILOSOPHY SECTION -->
+    <section class="max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center gap-12">
+        
+        <!-- Left Content: Benefits Grid -->
+        <div class="md:w-1/2 grid grid-cols-2 gap-8 text-sm">
+            <div class="space-y-2">
+                <h4 class="text-lg font-bold accent-text">High Quality Beans</h4>
+                <p class="text-gray-300">We focus solely on carefully selecting beans to ensure an unparalleled taste.</p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-lg font-bold accent-text">Individual Approach</h4>
+                <p class="text-gray-300">We strive to create a relaxing and pleasant experience tailored to you.</p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-lg font-bold accent-text">Atmosphere of Inspiration</h4>
+                <p class="text-gray-300">Our cozy and special atmosphere helps you relax and enjoy pleasant conversation.</p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-lg font-bold accent-text">Professional Barista Team</h4>
+                <p class="text-gray-300">Our baristas are masters of their craft, creating superior drinks.</p>
+            </div>
+            <a href="place_order.html">
+             <button class="btn-main col-span-3 px-20 py-6 rounded-lg font-semibold"> Order Now</button>
+
+            </a>
+        </div>
+
+        <!-- Right Image: Large Coffee Cup -->
+        <div class="md:w-1/2 flex justify-center">
+            <img src="coffee2.png" 
+                 alt="Large BODREN Latte cup" 
+                 class="w-full max-w-sm h-auto object-contain coffee-shadow"/>
+        </div>
+    </section>
+
+    <!-- 4. CTA FOOTER -->
+    <section class="max-w-7xl mx-auto px-6 py-10 text-center">
+        <h3 class="text-2xl font-bold mb-4">Find out which coffee suits you best</h3>
+        <a href="choose_coffee.html">
+        <button class="px-8 py-3 bg-accent-gold text-primary-brown rounded-lg font-semibold hover:bg-amber-300">Take the Test</button>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-6 py-6 text-xs text-gray-500 text-center border-t border-gray-700 mt-10">
+        <p>&copy; 2025 BODREN Coffee. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
